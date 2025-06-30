@@ -1,0 +1,43 @@
+.text-center {
+
+ margin-left: 110px;
+ margin-right: 10px;
+ align-content: center;
+ 
+}
+
+.top-emotion {
+  background-color: ''; 
+  display: flex;
+  position: absolute;
+  top: 120px
+
+}
+
+@media (max-width: 900px) {
+  .top-emotion {
+    background-color: '';
+    position: static;
+
+  }
+}
+
+
+.emoji-selection-container,
+.textarea-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.textarea-container {
+  width: 100%;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* .emoji-selection-container {
+  width: 100%;
+  padding: 20px;
+} */
+
