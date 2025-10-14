@@ -1,51 +1,38 @@
-import React, {  } from 'react';
-import { Navbar, Container, } from 'react-bootstrap';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import React, { useState } from 'react';
+import { Navbar} from 'react-bootstrap';
 import { BrowserRouter as Router, Route, Routes, } from 'react-router-dom'; 
 import './App.css';
 
-//Default screens
-//none 
+import Sidebar from './Component/Sidebar'// SideBar
+import Home from './Screen/Home';                  // Journal
+import Archive from './Screen/Archive';             // Archive
+import Goal from './Screen/Goal'               // Goals 
 
-//User's screens
-import Home from './Screen/User/Home';
-import Link2 from './Screen/User/Link2'; 
-import Link3 from './Screen/User/Link3'; 
-import DecisionLine from './Screen/User/DecisionLine';
-import Login from './Screen/User/Login';
-import Sidebar from './Component/Sidebar';
-import Playground from './Screen/User/Playground'
-
-//Doctor's screens
-import Chat from './Screen/Doctor/Chat';
-import Dashboard from './Screen/Doctor/Dashboard';
-
-
+// NavBar
+import Reflection from './Screen/Reflection'              // will be Chat with AI  
+import Contact from './Screen/Contact';  // Contact/About us
+import Dashboard from './Screen/Dashboard';
+           
 
 function App() {
+  const [user, setUser] = useState(null)
+  // console.log(user.id)
   return (
     <div className="App">
       <Router>
-
-        
+        <Navbar variant="dark" expand="lg" className="navbar"></Navbar>
         <Sidebar />
-        <Navbar variant="dark" expand="lg" className="navbar">
-          <Container fluid>
-          </Container>
-        </Navbar>
-
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/link2" element={<Link2 />} />
-          <Route path="/link3" element={<Link3 />} />
-          <Route path="/link4" element={<DecisionLine/>} /> 
-          <Route path="/link5" element={<Login/>} />
-          <Route path="/link6" element={<Playground/>} />
+           {/* SideBar */}
+          <Route path="/" element={<Home user={user} setUser={setUser}/>} />
+          <Route path="/archive" element={<Archive user={user} />} />   
+          <Route path="/goals" element={<Goal user={user}/>} />
           
-          <Route path="/link7" element={<Chat/>} />
-          <Route path="/link8" element={<Dashboard/>} />
+          {/* NavBar */}
+          <Route path="/reflection" element={<Reflection user={user}/>} />
+          <Route path="/dashboard" element={<Dashboard user={user}/>} />
+          <Route path="/contact" element={<Contact/>} /> 
         </Routes>
-
       </Router>
     </div>
   );

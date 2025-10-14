@@ -1,18 +1,33 @@
 /* Google fonts */
-@import url('https://fonts.googleapis.com/css2?family=Cutive+Mono&family=DotGothic16&family=Monofett&family=Rampart+One&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Rubik+Doodle+Shadow&display=swap');
-
-
-/* monospace font as default for all elements */
-* {
-  font-family: 'Monospace', monospace;
-  font-size: 16px;
+@import url('https://fonts.googleapis.com/css2?family=Cutive+Mono&family=DotGothic16&family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Monofett&family=Rampart+One&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Rubik+Doodle+Shadow&display=swap');
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* disables page scroll globally*/
+  height: 100%;
 }
 
-h1, h2, h3, p, div, span, strong {
+* {
+  /* font-family: 'Monospace', monospace; */
+  font-size: 16px;
+}
+h1 {
+  font-family: 'Instrument Serif';
+}
+p, h2, span, h4 {
+  font-family: 'Roboto Mono';
+}
+ h3, div, strong {
   font-family: inherit;
   color: inherit;
 }
+.drag-object {
+  cursor: grab; /* Open hand */
+}
 
+.drag-object:active {
+  cursor: grabbing; /* Closed hand (gripping) */
+}
 
 .error-message {
   font-size: 16px;
@@ -22,17 +37,18 @@ h1, h2, h3, p, div, span, strong {
   color: 'gray'
 }
 
-/* scrollbar */
+/* hiding */
 ::-webkit-scrollbar {
-  width: 10px;
+  /* width: 10px;
   height: 8px; 
-  min-height: 2px;
+  min-height: 2px; */
+  display: none; 
 }
-::-webkit-scrollbar-thumb {
+/* ::-webkit-scrollbar-thumb {
   background-color: #eeeeee;
   border-radius: 10px;
   background-clip: border-box;
-}
+} */
 
 textarea:active, textarea:focus {
   outline: none;
@@ -74,10 +90,5 @@ button {
 }
 button:hover {
   transform: translateY(-2px);
-
-  
-}
-button:active {
-
 }
 
