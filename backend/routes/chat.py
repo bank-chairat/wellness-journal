@@ -7,6 +7,9 @@ from dotenv import load_dotenv
 from groq import Groq
 
 load_dotenv()
+# AI client: uses Groq when GROQ_API_KEY is set.
+# Demo mode (DEMO_AI=1 in .env, or no key): canned answers picked from keywords,
+# so the app can be shown without a key. Not real AI output. See demo_ai.py.
 from demo_ai import make_client
 client = make_client()
 # print('Model:', client)
