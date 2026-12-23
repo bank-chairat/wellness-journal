@@ -1,53 +1,20 @@
 {
-  "name": "frontend",
-  "version": "0.1.0",
+  "name": "wellness-journal",
+  "version": "2.0.0",
   "private": true,
-  "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
-    "@mui/material": "^7.0.2",
-    "@supabase/supabase-js": "^2.49.4",
-    "@testing-library/dom": "^10.4.0",
-    "bootstrap": "^5.3.3",
-    "chart.js": "^4.4.9",
-    "chartjs-plugin-datalabels": "^2.2.0",
-    "react": "^18.3.1",
-    "react-bootstrap": "^2.10.9",
-    "react-calendar": "^5.1.0",
-    "react-calendar-heatmap": "^1.10.0",
-    "react-chartjs-2": "^5.3.0",
-    "react-dom": "^18.3.1",
-    "react-draggable": "^4.4.6",
-    "react-icons": "^5.5.0",
-    "react-router-dom": "^7.3.0",
-    "react-scripts": "5.0.1",
-    "react-spring": "^9.7.5",
-    "react-toastify": "^11.0.5",
-    "styled-components": "^6.1.17",
-    "web-vitals": "^2.1.4"
-  },
+  "type": "module",
   "scripts": {
-    "start": "react-scripts start --no-cache",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "build": "node build.mjs",
+    "dev": "node --watch-path=src --watch-path=img build.mjs",
+    "test": "node --test"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jersey-10": "^5.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

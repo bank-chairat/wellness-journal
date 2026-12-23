@@ -1,7 +1,6 @@
-Flask==3.1.2
-flask_cors==5.0.1
-flask_sqlalchemy==3.1.1
-groq==0.32.0
-python-dotenv==1.1.1
-SQLAlchemy==2.0.44
-psycopg2-binary==2.9.10
+Flask>=3.1,<4
+Flask-SQLAlchemy>=3.1,<4
+groq>=1.0,<2
+psycopg2-binary>=2.9.10
+pytest>=8
+python-dotenv>=1.1
