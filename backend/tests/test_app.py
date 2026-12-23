@@ -1,4 +1,8 @@
-"""Run with: python -m pytest   (inside backend/). No key and no network needed."""
+"""Run with: python -m pytest   (inside backend/). No key and no network needed.
+
+To test on PostgreSQL, set TEST_DATABASE_URI to an empty database.
+"""
+import os
 import sys
 from pathlib import Path
 
@@ -12,7 +16,7 @@ from app import create_app  # noqa: E402
 @pytest.fixture
 def site(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
-    return create_app("sqlite:///:memory:").test_client()
+    return create_app(os.environ.get("TEST_DATABASE_URI") or "sqlite:///:memory:").test_client()
 
 
 def join(site):

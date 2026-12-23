@@ -5,6 +5,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask, abort, jsonify, request
+from sqlalchemy import text as sql
 
 import ai
 from models import Entry, Message, User, db
@@ -16,11 +17,20 @@ LIMIT = 20_000  # characters in one entry or message
 def create_app(database=None):
     app = Flask(__name__)
     uri = database or os.environ.get("DATABASE_URI") or "sqlite:///journal.db"
-    app.config["SQLALCHEMY_DATABASE_URI"] = re.sub(r"^postgres://", "postgresql://", uri)
+    # Name the driver, because which one is the default depends on the SQLAlchemy version.
+    app.config["SQLALCHEMY_DATABASE_URI"] = re.sub(r"^postgres(ql)?://", "postgresql+psycopg2://", uri)
+    # Hosted databases drop quiet connections, so check one before using it.
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
     app.config["MAX_CONTENT_LENGTH"] = 1_000_000
     db.init_app(app)
     with app.app_context():
         db.create_all()
+        if db.engine.dialect.name == "postgresql":
+            # Supabase also offers its tables over a public web API. This closes that door:
+            # only the server, which owns the tables, can read them.
+            for table in db.metadata.sorted_tables:
+                db.session.execute(sql(f'ALTER TABLE "{table.name}" ENABLE ROW LEVEL SECURITY'))
+            db.session.commit()
 
     def person():
         """There is no login yet: the random id kept in the browser says whose journal this is."""

@@ -23,7 +23,21 @@ Open `demo/index.html` in a browser. Nothing to install. The demo has made-up en
 
 If an entry or a message sounds like someone may be in danger, the journal shows a helpline and doesn't send that text to the model. It checks for a list of phrases, so it can miss some.
 
-## Run it with the server
+## Run the full app
+
+This starts the journal and its own PostgreSQL. You need [Docker](https://www.docker.com/products/docker-desktop/).
+
+```bash
+git clone https://github.com/bank-chairat/wellness-journal
+cd wellness-journal
+docker compose up
+```
+
+Then open http://localhost:5001. Entries stay in PostgreSQL after you stop it. It works without an AI key, with scripted replies.
+
+To turn on the AI, copy `backend/.env.example` to `.env` in the main folder, add a [Groq](https://console.groq.com) key, and start it again. To use Supabase instead of the included database, put its address there too.
+
+## Run it without Docker
 
 You need Python 3.10 or newer.
 
@@ -38,7 +52,7 @@ python app.py
 
 Then open http://localhost:5001. Entries are saved in a local SQLite file.
 
-To turn on the AI, copy `.env.example` to `.env` and add a [Groq](https://console.groq.com) key. To keep entries in Postgres, such as Supabase, add its address there too. Git ignores `.env`, so your keys stay on your computer.
+Here, `.env` goes in the `backend` folder. Git ignores `.env` in both places, so your keys stay on your computer.
 
 ## Change it
 
@@ -68,6 +82,8 @@ This rebuilds the page each time you save. Refresh the browser to see it.
 | `frontend/src/store.js` | Chooses between the server and the demo |
 | `backend/app.py` | The server and its routes |
 | `backend/ai.py` | Every call to the language model, and the checks on its answers |
+| `backend/models.py` | What the database stores |
+| `compose.yaml` | The full app with PostgreSQL |
 
 ## What it can't do yet
 

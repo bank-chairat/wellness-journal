@@ -1,0 +1,29 @@
+# The full app: the journal and its own PostgreSQL. Start it with: docker compose up
+services:
+  journal:
+    build: .
+    # Only this computer can open it, because there is no login yet.
+    ports: ["127.0.0.1:5001:5001"]
+    environment:
+      DATABASE_URI: ${DATABASE_URI:-postgresql://journal:journal@database:5432/journal}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:16-alpine
+    # Not reachable from outside these two containers, so this password protects nothing on its own.
+    environment:
+      POSTGRES_USER: journal
+      POSTGRES_PASSWORD: journal
+      POSTGRES_DB: journal
+    volumes: ["entries:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "journal"]
+      interval: 2s
+      retries: 20
+
+volumes:
+  entries:
